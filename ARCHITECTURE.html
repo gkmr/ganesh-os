@@ -1,0 +1,285 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Architecture · Ganesh OS</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#070a14;--surface:#111829;--line:rgba(255,255,255,.09);--ink:#f4f7fc;--body:#c4cde0;--mut:#8995ad;--brand:#8b7bff;--brand2:#22d3ee;--neon:#5dff9b}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(900px 500px at 85% -10%,rgba(59,45,143,.35),transparent 60%),radial-gradient(800px 460px at 0% 20%,rgba(14,94,110,.3),transparent 60%),var(--bg);color:var(--body);font-family:Inter,-apple-system,Segoe UI,Roboto,sans-serif;font-size:16.5px;line-height:1.7;-webkit-font-smoothing:antialiased}
+nav{position:sticky;top:0;z-index:10;background:rgba(8,11,20,.8);backdrop-filter:saturate(160%) blur(14px);border-bottom:1px solid var(--line)}
+nav .in{max-width:880px;margin:0 auto;padding:14px 24px;display:flex;align-items:center;justify-content:space-between;gap:14px}
+nav a.home{display:flex;align-items:center;gap:9px;color:var(--ink);font-weight:800;font-size:15px;text-decoration:none}
+nav a.home .g{width:22px;height:22px;border-radius:7px;background:linear-gradient(135deg,var(--brand),var(--brand2));box-shadow:0 0 18px rgba(139,123,255,.5)}
+nav .links{display:flex;gap:18px}nav .links a{color:var(--mut);font-size:13.5px;text-decoration:none;font-weight:500}nav .links a:hover{color:var(--ink)}
+.crumb{max-width:880px;margin:0 auto;padding:24px 24px 0;display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:13px;color:var(--mut)}
+.crumb a{color:var(--brand2);text-decoration:none}.crumb a:hover{text-decoration:underline}
+.crumb .badge{background:rgba(139,123,255,.12);border:1px solid var(--line);border-radius:999px;padding:5px 12px;color:var(--ink);font-weight:600;font-size:12px}
+.doc{max-width:880px;margin:0 auto;padding:18px 24px 30px}
+.doc h1{font-size:clamp(28px,4vw,40px);line-height:1.1;letter-spacing:-.02em;margin:0 0 22px;background:linear-gradient(180deg,#fff,#aeb8d4);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.doc h2{font-size:25px;margin:42px 0 14px;color:var(--ink);padding-top:14px;border-top:1px solid var(--line)}
+.doc h3{font-size:19px;margin:30px 0 10px;color:var(--ink)}
+.doc h4{font-size:15px;margin:24px 0 8px;color:var(--brand2);font-family:'JetBrains Mono';text-transform:uppercase;letter-spacing:.04em}
+.doc p,.doc li{color:var(--body)}.doc a{color:var(--brand2);text-decoration:none;border-bottom:1px solid rgba(34,211,238,.3)}.doc a:hover{border-color:var(--brand2)}
+.doc strong{color:var(--ink)}.doc code{font-family:'JetBrains Mono',monospace;font-size:.86em;background:rgba(255,255,255,.06);border:1px solid var(--line);border-radius:5px;padding:1px 6px;color:#e7ecf6}
+.doc pre{background:#060a12;border:1px solid var(--line);border-radius:13px;padding:16px 18px;overflow-x:auto}.doc pre code{background:none;border:none;padding:0;color:var(--neon);font-size:13px;line-height:1.65}
+.doc blockquote{margin:18px 0;padding:12px 18px;border-left:3px solid var(--brand);background:rgba(139,123,255,.06);border-radius:0 10px 10px 0}
+.doc table{width:100%;border-collapse:collapse;margin:18px 0;font-size:14.5px;display:block;overflow-x:auto}
+.doc th,.doc td{border:1px solid var(--line);padding:10px 13px;text-align:left;vertical-align:top}
+.doc th{background:rgba(255,255,255,.04);color:var(--ink);font-family:'JetBrains Mono';font-size:12px;text-transform:uppercase}
+.doc tr:nth-child(even) td{background:rgba(255,255,255,.015)}.doc hr{border:none;border-top:1px solid var(--line);margin:34px 0}
+.prevnext{max-width:880px;margin:0 auto;padding:6px 24px 18px;display:flex;justify-content:space-between;gap:14px}
+.prevnext a{flex:1;background:var(--surface);border:1px solid var(--line);border-radius:13px;padding:14px 16px;text-decoration:none;transition:transform .15s,border-color .15s;min-width:0}
+.prevnext a:hover{border-color:var(--brand);transform:translateY(-2px)}.prevnext a.next{text-align:right}
+.prevnext .lab{font:600 11px/1 'JetBrains Mono';color:var(--mut);text-transform:uppercase;letter-spacing:.05em}
+.prevnext .ttl{color:var(--ink);font-weight:700;font-size:14px;margin-top:6px;display:block}
+.prevnext a.disabled{visibility:hidden}
+.backbar{max-width:880px;margin:0 auto;padding:0 24px 70px}
+.backbar a{display:inline-flex;align-items:center;gap:8px;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:11px 18px;text-decoration:none;font-weight:600;font-size:14px}
+.backbar a:hover{border-color:var(--brand)}
+</style></head><body>
+<nav><div class="in"><a class="home" href="index.html"><span class="g"></span> Ganesh OS</a>
+<div class="links"><a href="index.html">Home</a><a href="demo.html">▶ Demo</a><a href="index.html#system">Architecture</a><a href="index.html#agents">30+ Agents</a><a href="index.html#operator">Operator</a></div></div></nav>
+<div class="crumb"><span class="badge">Systems &amp; AI depth</span> <a href="index.html">Ganesh OS</a> › <a href="index.html#system">back to this on the site</a> › <span style="color:var(--ink)">Architecture</span></div>
+<article class="doc"><h1>Architecture</h1>
+<h2>Runtime</h2>
+<p>Ganesh OS runs on a desktop AI agent runtime that provides four primitives:</p>
+<ul>
+<li><strong>File tools</strong> for a Markdown knowledge base on disk.</li>
+<li><strong>A sandboxed shell</strong> for scripted work.</li>
+<li><strong>Scheduled tasks</strong>: each agent is a <code>SKILL.md</code> prompt fired by cron in local time, running only while the host app is awake, serialized one at a time.</li>
+<li><strong>Connectors</strong>: Apple Reminders, Apple Calendar, Google Calendar (six accounts), iMessage, WhatsApp, Slack, Gmail, Telegram, and a phone health export (Apple Health, pushed by the phone itself - see the ingest direction below). Apple Notes was retired in v7.1 as a local-machine dependency the cloud-first fleet no longer accepts.</li>
+</ul>
+<p>Each scheduled run starts fresh with no memory of prior runs. All continuity lives in files. That constraint forces the whole design: state is external, every agent reloads context from disk, and coordination happens through shared files rather than shared memory.</p>
+<h2>Seen through the context ladder</h2>
+<p>The same system, read against the first-principles context ladder: it sits at the top rungs - skills (each agent), orchestration (the gather, reconcile, and final-check waves), and a determinism layer of hooks - over a lean always-loaded foundation and MCP connectors.</p>
+<figure style="margin:22px 0"><img src="assets/context-ladder.svg" alt="The context ladder, with this system sitting at the top rungs" style="width:100%;height:auto;display:block;border:1px solid rgba(255,255,255,.09);border-radius:14px;background:#070a14;padding:8px"/></figure>
+<div style="margin:22px 0;padding:13px 16px;border:1px solid rgba(255,255,255,.09);border-left:3px solid #22d3ee;border-radius:0 10px 10px 0;background:rgba(34,211,238,.05);font-size:13.5px;color:#c4cde0">
+<span style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#22d3ee;text-transform:uppercase;letter-spacing:.05em;display:block;margin-bottom:5px">Source</span>
+Context-ladder framework and diagram adapted from <a href="https://aishwaryanareshreganti.substack.com/">"Claude Code 101: A First Principles Approach"</a> by Akshat Kharbanda, Aiza Hasib and Aishwarya Naresh Reganti, LevelUp Labs. Full mapping in the <a href="docs/first-principles.html">first-principles writeup</a>.
+</div>
+<h2>The five layers</h2>
+<p><strong>1. Capture and digest.</strong> Per-channel agents (WhatsApp, iMessage, Slack, Google Voice, Gmail) read unread items twice a day, summarize each with a key quote, write the verbatim to a per-channel archive, and emit one phone-friendly SMS per channel. A meetings layer reconciles and briefs every meeting across Granola and Krisp. Nothing here mutates the task list directly; it surfaces and proposes.</p>
+<p><strong>2. Triage.</strong> Two agents tier every open reminder (now, this-week, later, prune) and set priority. One owns the pipeline; the other owns every other list. They write decision canvases - files with a stable handle and id per row and a blank decision column the human can edit from a file or a text.</p>
+<p><strong>3. Reconcile and surface.</strong> Two daily sweeps own dates: they reconcile reminders against six calendars, dedupe, resolve conflicts, advance recurring items, auto-park overdue, and enforce a per-day budget. Two briefings then read the triage canvases plus calendar plus messages and produce the ranked daily view (the single most important task plus a cross-domain top three) delivered to chat, a vault file, a phone-readable calendar event, and an SMS.</p>
+<p><strong>4. Wellbeing coaching.</strong> A morning weigh-in captures weight, sleep, and how the body feels; a readiness pass reads last night's recovery and recommends an energy-timed day (advisory only - it never writes dates); context-aware meal prompts carry coaching; a workout coach previews the day's training and nudges before each session, joint-aware; a sleep coach runs the wind-down. A silent metrics brain captures all of it, tracks the trends (weight, body-fat, sleep debt, macros, body-feeling, ritual adherence) with an adaptive-TDEE loop that calibrates calorie targets against the actual weight trend, and regenerates a holistic dashboard. Hydration and mind rituals ride one-way reminders, not extra pings.</p>
+<p>Since v7.3 this layer runs cloud-first on real body data and bookends the whole day. The coach's first run is a guaranteed daily day-starter - the scheduled session or a concrete push to train anyway, week-over-week trend arrows computed from the ingested health data, one readiness note, and a fresh motivational line - and the evening wrap closes the same loop with a data-informed "did you train today?" line and the running weekly count, celebratory or kind but never silent and never scolding. A Sunday deep-dive report turns the same store of ingested data into four-week charts. The tone layer is deliberate: the morning ask opens with one warm, funny, freshly written line, the coach adds a deadpan shower thought, and the day ends on a calm wind-down line - three distinct registers, invented daily, never repeated. A system that runs a life should feel like a companion, not a cron table.</p>
+<p><strong>5. Reflect.</strong> An end-of-day agent diffs the morning plan against what actually happened and grades the day with coaching. A weekly agent runs error analysis across the logs, lints the knowledge base for rot, runs the regression checks, and proposes at most one change per agent - diagnostic only, never self-deploying.</p>
+<h2>Monitoring and delivery</h2>
+<p>The five layers above produce. A sixth, cross-cutting layer watches them and standardizes how they reach the human, so a silent failure cannot hide and every run proves it happened.</p>
+<p><strong>Three system watchdogs.</strong> A small <code>sys-</code> cohort sits above the producing fleet, none of it owning a domain field:</p>
+<ul>
+<li><strong><code>sys-fleet-health</code></strong> (8:48a / 1:48p / 9:48p) reads every task's completion marker and classifies the fleet: missed slot, degraded run, mid-run crash (a run that stamped a start but left no completion), and connector outage. On the morning pass it sends one all-clear <code>N/N ran clean</code> heartbeat so a clean day still produces positive proof-of-life; the midday and evening passes stay silent unless something is missed or degraded.</li>
+<li><strong><code>sys-catchup-controller</code></strong> (7a / 12p / 6p) re-fires the slots a closed laptop missed, re-anchored to now, freshness-gated so a stale slot is summarized-or-skipped rather than replayed. It is the external half of the two-class resilience contract: a run that never executed cannot heal itself, so something outside it must.</li>
+<li><strong><code>sys-overdue-watchdog</code></strong> (8:37a) verifies the morning sweep actually drove overdue to zero and alerts only on an unexpected survivor, so the sweep's core promise is checked, not assumed.</li>
+</ul>
+<p><strong>The delivery and notification contract.</strong> Every producer obeys one uniform contract instead of each inventing its own delivery and alerting:</p>
+<ul>
+<li><strong>Three surfaces.</strong> A substantive artifact (brief, digest, scoreboard, plan, listings-diff, dashboard) is delivered as chat, a Markdown file in the vault, and a self-contained light-mode HTML file. Pure one-line coaching prompts (the weigh-in, food, sleep, and workout nudges) are SMS-only by nature and exempt from the file surfaces.</li>
+<li><strong>A uniform run marker.</strong> Every task, producer or prompt, writes one completion row to a single fleet-wide log on success, skip, or degrade. That one file is the substrate the watchdogs read; a task that also keeps a per-domain log writes the fleet marker too, so a mid-run crash is always detectable.</li>
+<li><strong>A success ping and a loud failure ping.</strong> Success is the task's own tagged SMS (or a terse one-liner where it has none). The new path is failure: if a task's primary output fails, or a step still fails after the in-run retries, it sends a loud failure iMessage in addition to the central detection. The test is whether the task can still keep its core promise this run: if yes it degrades quietly with a "partial surface" note, if no it pings loudly.</li>
+<li><strong>The central heartbeat as the floor.</strong> Above all the per-task pings, <code>sys-fleet-health</code>'s daily all-clear is the single proof that the whole fleet ran, so even a task that is silent by design is covered.</li>
+</ul>
+<p>This layer is what turns "the agents ran" from a hope into a checked, delivered fact.</p>
+<h2>The delivery and reply plane</h2>
+<p>Delivery earned its own plane after the v7.1 rollout, with one law across every lane and, since v7.2, a closed loop back from the operator. Outbound: every substantive artifact ships as text plus a self-contained html document to one pinned chat, through a serverless relay with real egress as the primary path and a store outbox as the automatic fallback, joined by a claim-before-send marker mutex so three redundant transports produce zero duplicates. Inbound: a nightly review board numbers the store's decision points, the operator replies in natural grammar from any surface, one relay poller captures the replies, simple commands apply deterministically on the same 5-minute tick with an instant confirmation, and judgment commands fall to staggered applier lanes within fifteen minutes. Measured round trip for a simple decision: under four minutes, operator thumb to store write to confirmation.</p>
+<div class="mermaid">
+flowchart TB
+    subgraph outbound [Outbound - one law, every lane]
+        AG[scheduled agents] -->|"POST text + html"| RL[serverless relay]
+        AG -->|"fallback: outbox files"| OB[(store outbox)]
+        OB -->|"5-min flush"| MX{claim-before-send}
+        RL --> MX
+        MX --> CH[[pinned push chat]]
+    end
+    subgraph inbound [Inbound - the reply loop]
+        CH -->|"operator reply"| PL[relay poller]
+        PL -->|"simple grammar"| TS[(task store)]
+        PL -->|"needs judgment"| IX[(inbox + offset)]
+        IX --> AL[staggered applier lanes]
+        AL --> TS
+        TS -->|"confirmation"| CH
+    end
+</div>
+<p>The board-to-relay contract is a machine-readable handle map in the store (one pipe-delimited line per decision item), so the deterministic layer resolves handles without guessing, and the protected-tag rule means an operator-dated decision is never re-dated by any automation. The single-consumer fence holds: exactly one poller touches the messaging API, and the applier lanes share one offset file with idempotent applies, so lane races are harmless by construction.</p>
+<h2>The signal plane (v7.4): what reaches the operator, and what stays in the files</h2>
+<p>Delivery earned a governance layer of its own. The signal law has two halves: no agent is quiet because of the clock (the device's do-not-disturb owns timing), and every status-class agent is quiet when nothing changed - a silent run still writes its state file and a run marker, so silence provably means "no news," never "malfunction." The redesign was triggered by the bluntest kind of review: an outside reader called 48 hours of the feed noisy and not actionable, and the diagnosis held.</p>
+<p>The channels split with the law. The main chat carries the operator's day - six fixed anchors plus genuinely new alerts (nine at v7.4; v7.5 merged the morning plan into the day-starter, folded the food ask into the evening wrap, and made the evening sweep write-only) - while a second ops channel carries the engine room: audit scorecards, relay self-tests, incident notes, machine checklists. The relay routes on an ops flag in the payload or an <code>.ops.</code> filename marker, and appends every outbound send (kind, destination, size, head) to an append-only sent-log with rotation - the audit trail left the chat. A weekly primacy audit reads that log to enforce that the primary channel carries the max of every surface; a richer secondary is a named defect. And after a same-name folder duplication froze the sent-log and misfiled two days of health payloads, the store root is pinned by immutable id everywhere: names are for humans, ids are for machines.</p>
+<p>v7.5 hardened the plane's one moving part and named its traffic. The relay carries five deterministic guards, each born from a production failure: a script-level lock against overlapping runs (a slow sweep had double-posted a digest sixteen seconds apart), a run time-box against the platform's execution ceiling, an archive sweep that sheds delivered queue entries from the scan path, a content guard that dead-letters non-text payloads, and a staleness gate that collapses an aged post-outage backlog into one ops summary. And the fleet got a family tree: every scheduled task is named "family · task (lane)", every push opens with its family's emoji plus its family/task tag, and a canonical registry maps each task to its notification state - a push is traceable to its task by its first characters, with a slot watchdog in the <code>sys-</code> cohort reading the run markers so the signal law's silence stays provable.</p>
+<h2>The ingest direction (v7.3): the plane starts listening</h2>
+<p>Until v7.3 the delivery plane only spoke. Now it also listens: the operator's phone pushes its Apple Health export (weight, sleep, steps, energy, workouts, heart metrics) straight to the same serverless relay endpoint, which files each payload as a dated JSON document in a store inbox folder. No laptop in the path - the phone talks to the relay, the relay talks to the store, and every consumer reads the store. One endpoint, one secret, one new branch.</p>
+<p>Two design notes earn recording. First, the auth moved layers: the exporting app cannot place a secret inside the payload it generates, and the serverless layer cannot read request headers, so the health branch authenticates on the query string while every other caller keeps the body-secret contract - the same lesson as the envelope leak, met from the other side: put each guarantee at the layer that can actually enforce it. Second, freshness is monitored with an onboarding state: the weekly audit flags an ingest quiet for more than two days, but before the lane's first-ever payload it reports "awaiting first export" rather than failure - a new lane deserves a grace state, not a false alarm.</p>
+<div class="mermaid">
+flowchart LR
+    PH([phone health export]) -->|"authenticated POST"| RL[serverless relay]
+    RL -->|"dated JSON"| HI[(store health inbox)]
+    HI --> DC[daily coach\nday-starter + trends]
+    HI --> EW[evening wrap\ntraining bookend]
+    HI --> WR[Sunday deep-dive\nfour-week charts]
+    HI --> AU[weekly audit\nfreshness check]
+</div>
+<p>The same release added a context bridge for the personal-pulse layer: interactive conversations and scheduled runs alike append dated one-line facts to a rolling store file that the pulse agents read as an extra channel. It closes a real blind spot - things the operator told the system but never typed into any message thread - under strict rules: entries are always the operator's side, never quoted as anyone else's words, they age out of relevance after two weeks, and the file lives in the private store only, never in this repo.</p>
+<h2>Single-writer fences</h2>
+<p>The core invariant. Each mutable field has exactly one owner:</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Owner</th>
+<th>Everyone else</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Priority / tier</td>
+<td>the two triage agents</td>
+<td>preserve it, never overwrite</td>
+</tr>
+<tr>
+<td>Due date, dedupe, conflicts, auto-park</td>
+<td>the two sweeps</td>
+<td>never touch priority</td>
+</tr>
+<tr>
+<td>Lifecycle (create / complete / reschedule)</td>
+<td>the reply processor</td>
+<td>from explicit human decisions only</td>
+</tr>
+<tr>
+<td>Intake creation</td>
+<td>an intake agent</td>
+<td>tier-1 only, capped per run</td>
+</tr>
+<tr>
+<td>Deletion</td>
+<td>nobody automatically</td>
+<td>confirmation-gated, always</td>
+</tr>
+</tbody>
+</table>
+<p>A lane-fence regression check verifies that each agent writes only its owned field. This is the property that lets 30+ writers run unattended.</p>
+<h2>The daily data flow</h2>
+<pre><code>5:45a  network-reminders-triage   -&gt; sets pipeline priority      -&gt; writes pipeline-triage canvas
+5:50a  ea-todo-triage    -&gt; sets other priority  -&gt; writes to-do canvas (every list)
+6:00a  ea-morning-sweep  -&gt; reconciles dates, auto-parks overdue, budgets today
+7:02a  brief-morning-digest -&gt; reads canvases + cal + msgs -&gt; MIT + cross-domain Top 3
+                             delivered to chat, vault md + html, phone calendar event, SMS
+8:37a  sys-overdue-watchdog -&gt; verifies the sweep cleared overdue; alerts only on a survivor
+8:40a  mtg-briefer       -&gt; Granola+Krisp pre/post-brief -&gt; proposed actions (gated)
+8:48a  sys-fleet-health  -&gt; scans run markers; daily N/N all-clear heartbeat (morning)
+ea-reminders-sync (every 30 min) -&gt; applies decisions (text or file) -&gt; Reminders; mirrors back
+7a/12p/6p sys-catchup-controller -&gt; re-fires fresh slots a closed laptop missed
+7:20p  ea-tomorrow-plan  -&gt; time-ordered master shortlist for the next day
+6:45p  ea-evening-sweep  -&gt; mirror of morning
+8:18p  brief-evening-digest -&gt; wrap + tomorrow setup
+8:47p  health-food-logger -&gt; food + workout + health stats -&gt; coaching SMS
+9:10p  health-metrics-dashboard -&gt; trends + adaptive-TDEE -&gt; regenerates the dashboard (silent)
+9:35p  review-end-of-day -&gt; diff plan vs actual -&gt; grade + coaching -&gt; log, note, SMS
+Sun 4p review-weekly-self-improvement -&gt; error analysis + lint + evals -&gt; proposals (no deploy)
+</code></pre>
+<p>Task ids carry a project prefix - <code>network-</code>, <code>health-</code>, <code>ea-</code>, <code>inbox-</code>, <code>brief-</code>, <code>mtg-</code>, <code>review-</code>, <code>write-</code>, <code>sys-</code> - so a name says which life domain a run serves. The fleet was renamed to this scheme on 2026-06-24; catch-up and health coverage key off each task's description and cron, not a hard-coded id list, so a rename never drops coverage.</p>
+<h2>Where the master views live</h2>
+<ul>
+<li><strong>Today, ranked, cross-domain:</strong> the morning brief's most-important-task plus top three (chat and phone calendar event). Not the raw "due today" list, which is unranked and includes recurring rituals.</li>
+<li><strong>Tomorrow, time-ordered:</strong> the tomorrow-plan file.</li>
+<li><strong>The eternal pipeline and other list:</strong> the two triage canvases, each with a decision column.</li>
+</ul>
+<h2>Reliability properties</h2>
+<ul>
+<li><strong>Idempotent.</strong> Each agent has a concurrency guard and a run-ledger check; a missed or doubled fire degrades to a short delta, never a duplicate.</li>
+<li><strong>Degradable.</strong> A surface check detects which connectors are present; on a reduced surface an agent runs with what it has, notes the gap, and queues write-intents for the next full run rather than failing.</li>
+<li><strong>Auditable.</strong> Every reminder or calendar change, from any source, appends one channel-tagged line to a single append-only change log.</li>
+<li><strong>Verified.</strong> Every write is read-after-write checked by id; ids are read fresh from source immediately before a write, never reproduced from memory.</li>
+</ul>
+<h2>Failure modes (what breaks, and how it degrades)</h2>
+<p>The interesting engineering is in the unhappy paths. Each reliability property above maps to a concrete failure the system is designed to survive:</p>
+<ul>
+<li><strong>Ambiguous human reply → refuse, don't guess.</strong> A free-text reply ("push 2") can collide if two daily manifests are live or a handle is reused. The reply processor resolves strictly against the manifest by namespaced handle and id; on an ambiguous or not-found match it re-surfaces the item for clarification rather than mutating the wrong record. A write to a not-found id is a hard error, never a silent skip.</li>
+<li><strong>Concurrent edits between sweeps → single-writer plus last-writer-by-source.</strong> If the same item is touched from two sources between reconciliations, the field-ownership fence already prevents the dangerous case (two agents writing the same field). For the human-vs-human case (a phone edit and a file edit), the reply processor (every 30 min) applies in manifest order and stamps each row applied, so a decision is acted on exactly once and the mirror reflects the final state.</li>
+<li><strong>Id transcription slip → fresh-read discipline.</strong> A real incident: ids reproduced from memory across steps caused failed writes. The fix is a rule, now enforced, that ids are read fresh from source immediately before any write, and the triage canvases are the canonical handle-to-id map.</li>
+<li><strong>Host asleep at cron time → idempotent catch-up, in-run and external.</strong> A missed fire runs on next wake but degrades to a short delta if the window has passed; a doubled fire is caught by the run-ledger and concurrency guard and becomes a no-op. For a whole-run miss on a quiet stretch (the agent's own code never ran), a separate catch-up controller reads run markers and the scheduler's last-run times and re-fires the still-useful, freshness-passing slots from outside.</li>
+<li><strong>A connector is down → partial surface, queued intent.</strong> The surface check detects the missing connector; the agent runs with what it has, labels the output "partial surface," and queues the write-intent for the next full run instead of failing or fabricating.</li>
+<li><strong>A self-improvement change regresses → snapshot rollback.</strong> Proposed changes are snapshot-first; if an affected eval regresses after an approved change, the system rolls back from the snapshot and reports rather than shipping.</li>
+</ul>
+<h2>Retry, idempotency, and catch-up</h2>
+<p>Nothing here uses blind retries. A blind retry on a system that mutates shared state is how you get double-writes. Instead every run is built to be safe to repeat, so "retry" reduces to "run again."</p>
+<ul>
+<li><strong>Idempotent by construction.</strong> Each agent opens with a concurrency guard and a run-ledger check keyed on its <code>(agent, scheduled-slot)</code>. A second fire for a slot that already ran is a no-op; a fire for a missed slot runs as a short delta against current state, not a replay of the original window.</li>
+<li><strong>Retry vs. re-fire.</strong> Within a run, a failed connector call is retried a bounded number of times with backoff; if it still fails the run does not abort - it degrades and records the gap. Across runs, the schedule itself is the retry: the next slot re-derives the world from disk and closes whatever the last run left open. There is no retry queue to corrupt.</li>
+<li><strong>Writes are verified, not assumed.</strong> Every write is read-after-write checked by id, and ids are read fresh from source immediately before the write. A write to a not-found id is a hard error that re-surfaces the item, never a silent skip - which is what makes a re-run safe: a half-applied change is detectable on the next pass.</li>
+<li><strong>Ambiguity refuses rather than guesses.</strong> A retry must never resolve an ambiguous instruction differently than the first attempt would. The reply processor matches strictly by namespaced handle and id; an ambiguous or stale match is re-surfaced for clarification, so retrying a batch can't silently act on the wrong record.</li>
+<li><strong>Two failure classes, two layers.</strong> An error inside a run that started (500, timeout, rate-limit) is handled in-run: bounded retry with backoff, then degrade-and-queue. A failure that stops the run from executing at all (startup error, host asleep) is handled out-of-run by a separate catch-up controller that reads run markers plus last-run times, finds missed slots, and re-fires the still-useful ones via each task's own idempotent steps. Every replay is freshness-gated (a high-value daily run catches up; a time-of-day nudge does not), and the controller can't double-act because the target's own concurrency guard absorbs the re-fire. The system can only recover what it can prove it missed, which is why every agent writes a run marker.</li>
+<li><strong>Schedules fire in the host timezone; the gates resolve to the operator's.</strong> Cron hours are evaluated in the host's timezone, so the fleet is tuned to fire at the operator's local times, and the host-to-operator offset is re-derived from the scheduler's next-run time rather than hardcoded. The freshness and drift gates read the operator's current timezone from a one-line override file (home timezone by default; one line to edit when traveling).</li>
+<li><strong>Quiet hours retired; the device owns notification timing.</strong> The fleet originally suppressed sends in a late-night window. Retired: the operator's device Do-Not-Disturb already owns when a notification is <em>seen</em>, so an agent-side clock gate only duplicated it badly - it blocked legitimate off-hours catch-up runs and, worse, the gate language leaked into prompts as a general "skip at night" instinct that suppressed <em>work</em>, not just pings. The retirement had a second act: after the doctrine changed, buried clause-level gates ("skip cleanly 11 PM-5 AM" inside a safety-net paragraph) kept firing for two more days until a prompt-lint eval hunted them clause by clause. Lesson: explicit prompt text beats doctrine references - a rule retired in the shared contract is not retired until every prompt that restates it is purged, and only an eval proves the purge.</li>
+</ul>
+<h2>Fallback and graceful degradation</h2>
+<p>The system keeps making correct forward progress on a reduced surface rather than blocking on a full one.</p>
+<ul>
+<li><strong>Surface check first.</strong> Each run begins by detecting which connectors and files are actually present. On a reduced surface it runs with what it has, labels its output <em>partial surface</em>, and queues the write-intents it could not complete for the next full run.</li>
+<li><strong>Degrade completeness, never the invariants.</strong> A connector outage can shrink a digest or defer a write; it can never relax a single-writer fence or skip the audit log. Safety properties are non-negotiable under degradation; completeness is the thing that flexes.</li>
+<li><strong>Tiered fallbacks.</strong> Preferred path → reduced path → defer-with-intent. A briefing with no calendar access still ranks from the canvases and says so; a sweep that can't reach one of six calendars reconciles the other five and parks the unresolved; a send that can't complete is queued, never half-sent.</li>
+<li><strong>Human as the final fallback.</strong> Anything irreversible that cannot be completed safely is surfaced to the human rather than forced. The human is the exception handler of last resort, not a step on the happy path.</li>
+</ul>
+<h2>Model-selection and routing policy</h2>
+<p>A model is one component in the harness. The system is explicit about where model judgment is allowed and which model does which job.</p>
+<ul>
+<li><strong>Judgment vs. determinism is a hard line, not a preference.</strong> Anything that must be exact - id lookups, calendar math, the per-day budget, the lane-fence check, dedupe - is deterministic code. Model judgment is confined to the genuinely fuzzy: reading forty messages and surfacing the three that matter, summarizing a thread to one quote and the ask, ranking a day across competing domains, writing coaching in a human voice. The model proposes; deterministic code disposes of anything irreversible.</li>
+<li><strong>Tiered model routing.</strong> Work is routed to the cheapest model that can do it correctly. Mechanical, high-volume passes (channel capture, formatting, extraction) run on a small fast model; reasoning-heavy passes (triage ranking, reconciliation narrative, end-of-day coaching, weekly error analysis) run on a stronger model. Routing is by task class, declared in the agent's contract, not chosen per call at random.</li>
+<li><strong>Model fallback.</strong> If the preferred model is unavailable or rate-limited, the agent falls back to the next tier and records which model produced the run. A capture agent degrades happily to a smaller model; a reasoning agent that can only reach a weaker model marks its output reduced-confidence rather than final. No run blocks solely because one model is down.</li>
+<li><strong>The harness owns the model boundary.</strong> Prompts, context assembly, the output contract, and the eval gate sit around the model, so the model is swappable without touching the agents. The reasoning lives in versioned prompts and the harness, not in a fine-tune - which is what makes the model itself a replaceable part.</li>
+</ul>
+<h2>Scaling: challenges and techniques</h2>
+<p>The honest scaling story is that this is a <em>single point of presence</em> - one life, low tens of runs a day, a read-to-write ratio around 20:1. There is no QPS problem. The scaling challenges are correctness, coordination, and state growth, and each has a named technique.</p>
+<table>
+<thead>
+<tr>
+<th>Challenge</th>
+<th>Why it bites</th>
+<th>Technique</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Serial throughput ceiling</td>
+<td>Runs are serialized one-at-a-time while the host is awake; more agents lengthen the critical path.</td>
+<td>Fan-out <em>within</em> a run (the sweeps already use ~11 parallel subagents), batch windows (twice-daily, not continuous), and jittered cron so slots don't collide.</td>
+</tr>
+<tr>
+<td>Coordination grows with agents</td>
+<td>Naively, every new writer is another chance to clobber shared state - an O(agents²) problem.</td>
+<td>Single-writer field fences make coordination O(fields), not O(agents). A new agent adds a row to the ownership table, not a new race.</td>
+</tr>
+<tr>
+<td>State / log growth</td>
+<td>All state is Markdown plus an append-only log; grep cost grows with history.</td>
+<td>Per-channel archives, log compaction/rotation, and a read-first routing index so a run loads a small map before opening any full file. A local SQLite index behind the same file interface is the planned next step.</td>
+</tr>
+<tr>
+<td>Connector rate limits</td>
+<td>Five message channels and six calendars, read every cycle, will hit limits if polled naively.</td>
+<td>Batched twice-daily reads, dedupe ledgers so an item isn't reprocessed, and surface-aware backoff.</td>
+</tr>
+<tr>
+<td>Human-as-bottleneck</td>
+<td>A system that surfaces everything recreates the overwhelm it removed.</td>
+<td>A per-day budget caps surfaced volume; only the irreversible is gated; auto-park keeps the backlog from metastasizing.</td>
+</tr>
+<tr>
+<td>One life → many users</td>
+<td>The real question is whether the pattern survives multi-tenancy.</td>
+<td>The same harness runs per-tenant with namespaced, isolated state and no shared mutable state across tenants. The fence <em>is</em> the scaling primitive; the serial scheduler becomes a real queue with per-agent workers, and grep becomes an index.</td>
+</tr>
+</tbody>
+</table>
+<p>The throughline: design correctly for one POP, and the single-writer fence carries you to many POPs without a rewrite. What changes at 10× is the <em>substrate</em> (queue, index, per-connector circuit breakers); what stays fixed is the <em>invariant set</em>.</p>
+<h2>Privacy and security</h2>
+<p>The system runs on the most sensitive data a person has - every message, calendar, and health signal - so privacy and security are architectural, not bolted on.</p>
+<ul>
+<li><strong>Local-first by default.</strong> The knowledge base, the verbatim archives, and the change log live as files on the operator's own device. State is not shipped to a server; it leaves the machine only through the operator's own connectors, into the operator's own accounts.</li>
+<li><strong>Least privilege, for agents and connectors.</strong> Each connector is scoped to what its agents need; each agent reads only the files its job requires and - via the single-writer fence - writes exactly one field. The fence is least-privilege for writes: an agent literally cannot touch state it doesn't own, and a violation is caught in CI.</li>
+<li><strong>The human gate is an exfiltration control.</strong> Every outbound or irreversible action (sending a message, deleting an item) is gated on an explicit human decision. An agent cannot autonomously send data out; the same gate that guards against mistakes guards against exfiltration.</li>
+<li><strong>No secrets, no PII in the open.</strong> Credentials are never committed; the public repo is architecture and sanitized patterns only - no personal data, enforced by a pre-publish scan and a <code>.gitignore</code> that fences the live system. Public-repo secret scanning is on as a backstop.</li>
+<li><strong>Auditability is a security property.</strong> The append-only, source-tagged change log makes every action - by any agent or any human channel - attributable after the fact. You can answer <em>what touched this, when, and why</em> with one grep, which is the difference between a system you can secure and one you can only hope about.</li>
+<li><strong>Data minimization in transit.</strong> Digests summarize; the verbatim stays local. What travels to a phone is a short brief, not the underlying corpus, so the high-sensitivity material has the smallest possible blast radius.</li>
+</ul></article>
+<div class="prevnext"><a class="prev" href="docs/harness.html"><span class="lab">← Previous</span><span class="ttl">Harness engineering</span></a><a class="next" href="docs/agent-roster.html"><span class="lab">Next →</span><span class="ttl">The 30+ agents, in plain language</span></a></div>
+<div class="backbar"><a href="index.html">← Back to Ganesh OS</a></div>
+<script type="module">import mermaid from "https://cdnjs.cloudflare.com/ajax/libs/mermaid/11.4.1/mermaid.esm.min.mjs";mermaid.initialize({startOnLoad:true,theme:"dark",themeVariables:{primaryColor:"#111829",primaryTextColor:"#f4f7fc",primaryBorderColor:"#8b7bff",lineColor:"#22d3ee",fontFamily:"Inter"}});</script></body></html>

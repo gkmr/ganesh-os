@@ -1,0 +1,12 @@
+.DS_Store
+*.b64
+telegram-relay-config.json
+superhuman-docs-config.json
+
+# Never published: pipeline, health and goals lane prompts, and raw message logs (kept in the private fleet only)
+lanes/network-*.md
+lanes/health-*.md
+lanes/goals-*.md
+lanes/ea-triage-single-tiering-writer-cloud.md
+ops/*telegram-audit*.md
+docs/canonical/
