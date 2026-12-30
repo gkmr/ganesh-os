@@ -1,0 +1,677 @@
+[
+ {
+  "skill": "ambition-upgrade",
+  "chars": 8298,
+  "verdict": "keep",
+  "why": "In use or cheap to keep on demand.",
+  "local_uses": 5,
+  "last_local_use": "2026-12-30",
+  "scheduled": null
+ },
+ {
+  "skill": "android-widget-builder",
+  "chars": 58782,
+  "verdict": "platform",
+  "why": "Built-in skill, not yours to change.",
+  "local_uses": 0,
+  "last_local_use": null,
+  "scheduled": null
+ },
+ {
+  "skill": "artifact-emulator",
+  "chars": 27766,
+  "verdict": "platform",
+  "why": "Built-in skill, not yours to change.",
+  "local_uses": 0,
+  "last_local_use": null,
+  "scheduled": null
+ },
+ {
+  "skill": "bidaily-briefing",
+  "chars": 19627,
+  "verdict": "merge",
+  "why": "Fold into weekly-agenda: same brief, and this copy still carries iMessage, Apple Reminders and WhatsApp send steps under an override block.",
+  "local_uses": 112,
+  "last_local_use": "2026-07-11",
+  "scheduled": null
+ },
+ {
+  "skill": "built-in-browser",
+  "chars": 6987,
+  "verdict": "platform",
+  "why": "Built-in skill, not yours to change.",
+  "local_uses": 0,
+  "last_local_use": null,
+  "scheduled": null
+ },
+ {
+  "skill": "catchup-controller",
+  "chars": 7355,
+  "verdict": "retire",
+  "why": "Older twin of sys-catchup-controller; still tells the run to send iMessage and write Apple Reminders.",
+  "local_uses": 2,
+  "last_local_use": "2026-09-03",
+  "scheduled": null
+ },
+ {
+  "skill": "chrome-browser",
+  "chars": 5865,
+  "verdict": "platform",
+  "why": "Built-in skill, not yours to change.",
+  "local_uses": 0,
+  "last_local_use": null,
+  "scheduled": null
+ },
+ {
+  "skill": "computer-use",
+  "chars": 12955,
+  "verdict": "platform",
+  "why": "Built-in skill, not yours to change.",
+  "local_uses": 0,
+  "last_local_use": null,
+  "scheduled": null
+ },
+ {
+  "skill": "consolidate-memory",
+  "chars": 2247,
+  "verdict": "platform",
+  "why": "Built-in skill, not yours to change.",
+  "local_uses": 2,
+  "last_local_use": "2026-07-08",
+  "scheduled": null
+ },
+ {
+  "skill": "contact-keeper",
+  "chars": 8466,
+  "verdict": "keep",
+  "why": "In use or cheap to keep on demand.",
+  "local_uses": 0,
+  "last_local_use": null,
+  "scheduled": "live"
+ },
+ {
+  "skill": "content-summarizer",
+  "chars": 45564,
+  "verdict": "keep",
+  "why": "In use or cheap to keep on demand.",
+  "local_uses": 0,
+  "last_local_use": null,
+  "scheduled": null
+ },
+ {
+  "skill": "daily-network-scan-810am",
+  "chars": 17404,
+  "verdict": "retire",
+  "why": "Older twin of network-daily-scan.",
+  "local_uses": 4,
+  "last_local_use": "2026-07-07",
+  "scheduled": null
+ },
+ {
+  "skill": "decision-matrix",
+  "chars": 4977,
+  "verdict": "keep",
+  "why": "In use or cheap to keep on demand.",
+  "local_uses": 0,
+  "last_local_use": null,
+  "scheduled": null
+ },
+ {
+  "skill": "deep-research",
+  "chars": 13101,
+  "verdict": "platform",
+  "why": "Built-in skill, not yours to change.",
+  "local_uses": 0,
+  "last_local_use": null,
+  "scheduled": null
+ },
+ {
+  "skill": "docs",
+  "chars": 1243,
+  "verdict": "platform",
+  "why": "Built-in skill, not yours to change.",
+  "local_uses": 3,
+  "last_local_use": "2026-12-04",
+  "scheduled": null
+ },
+ {
+  "skill": "docx",
+  "chars": 9296,
+  "verdict": "platform",
+  "why": "Built-in skill, not yours to change.",
+  "local_uses": 2,
+  "last_local_use": "2026-04-20",
+  "scheduled": null
+ },
+ {
+  "skill": "ea-pa-biweekly-planning",
+  "chars": 11643,
+  "verdict": "rewrite",
+  "why": "Drop iMessage and quiet-hours text; the task store is TickTick.",
+  "local_uses": 80,
+  "last_local_use": "2026-07-21",
+  "scheduled": "live"
+ },
+ {
+  "skill": "ea-reminders-changelog-am",
+  "chars": 2667,
+  "verdict": "keep",
+  "why": "In use or cheap to keep on demand.",
+  "local_uses": 0,
+  "last_local_use": null,
+  "scheduled": "12-29"
+ },
+ {
+  "skill": "ea-reminders-sync",
+  "chars": 2489,
+  "verdict": "keep",
+  "why": "In use or cheap to keep on demand.",
+  "local_uses": 216,
+  "last_local_use": "2026-07-28",
+  "scheduled": null
+ },
+ {
+  "skill": "ea-telegram-replies",
+  "chars": 3060,
+  "verdict": "keep",
+  "why": "In use or cheap to keep on demand.",
+  "local_uses": 2,
+  "last_local_use": "2026-07-14",
+  "scheduled": null
+ },
+ {
+  "skill": "ea-tomorrow-plan-cloud",
+  "chars": 9049,
+  "verdict": "keep",
+  "why": "In use or cheap to keep on demand.",
+  "local_uses": 0,
+  "last_local_use": null,
+  "scheduled": null
+ },
+ {
+  "skill": "ea-triage-qa",
+  "chars": 12547,
+  "verdict": "keep",
+  "why": "In use or cheap to keep on demand.",
+  "local_uses": 0,
+  "last_local_use": null,
+  "scheduled": null
+ },
+ {
+  "skill": "eli5-explainer",
+  "chars": 9479,
+  "verdict": "keep",
+  "why": "In use or cheap to keep on demand.",
+  "local_uses": 0,
+  "last_local_use": null,
+  "scheduled": null
+ },
+ {
+  "skill": "finance-ledger-sync",
+  "chars": 2105,
+  "verdict": "keep",
+  "why": "In use or cheap to keep on demand.",
+  "local_uses": 0,
+  "last_local_use": null,
+  "scheduled": "live"
+ },
+ {
+  "skill": "fire-advisor",
+  "chars": 2519,
+  "verdict": "keep",
+  "why": "In use or cheap to keep on demand.",
+  "local_uses": 0,
+  "last_local_use": null,
+  "scheduled": null
+ },
+ {
+  "skill": "friday-pack",
+  "chars": 17119,
+  "verdict": "keep",
+  "why": "In use or cheap to keep on demand.",
+  "local_uses": 0,
+  "last_local_use": null,
+  "scheduled": null
+ },
+ {
+  "skill": "gk-writing-style",
+  "chars": 1436,
+  "verdict": "retire",
+  "why": "Already a retired stub that points to gk-writing-system.",
+  "local_uses": 123,
+  "last_local_use": "2026-08-26",
+  "scheduled": null
+ },
+ {
+  "skill": "gk-writing-system",
+  "chars": 24268,
+  "verdict": "keep",
+  "why": "In use or cheap to keep on demand.",
+  "local_uses": 4,
+  "last_local_use": "2026-12-23",
+  "scheduled": null
+ },
+ {
+  "skill": "goal-review-sunday",
+  "chars": 7062,
+  "verdict": "retire",
+  "why": "Older twin of review-goal-weekly; still assumes Pacific cron hours and iMessage.",
+  "local_uses": 0,
+  "last_local_use": null,
+  "scheduled": null
+ },
+ {
+  "skill": "google-workspace",
+  "chars": 17164,
+  "verdict": "platform",
+  "why": "Built-in skill, not yours to change.",
+  "local_uses": 0,
+  "last_local_use": null,
+  "scheduled": null
+ },
+ {
+  "skill": "health-coach",
+  "chars": 12692,
+  "verdict": "rewrite",
+  "why": "Point at the two-way coach's rules file; drop iMessage and Apple Reminders text.",
+  "local_uses": 0,
+  "last_local_use": null,
+  "scheduled": "live"
+ },
+ {
+  "skill": "health-export-relay",
+  "chars": 1105,
+  "verdict": "keep",
+  "why": "In use or cheap to keep on demand.",
+  "local_uses": 2,
+  "last_local_use": "2026-12-29",
+  "scheduled": null
+ },
+ {
+  "skill": "health-weighin-7am",
+  "chars": 7291,
+  "verdict": "retire",
+  "why": "The two-way health coach owns weigh-ins; this one prompts by iMessage at 7 AM.",
+  "local_uses": 0,
+  "last_local_use": null,
+  "scheduled": null
+ },
+ {
+  "skill": "imessage-mcp-health-check",
+  "chars": 1137,
+  "verdict": "merge",
+  "why": "Fold the check into sys-whatsapp-bridge-health as one Mac bridge check; last ran Nov 30.",
+  "local_uses": 2,
+  "last_local_use": "2026-09-15",
+  "scheduled": "11-30"
+ },
+ {
+  "skill": "import-memory",
+  "chars": 10605,
+  "verdict": "platform",
+  "why": "Built-in skill, not yours to change.",
+  "local_uses": 0,
+  "last_local_use": null,
+  "scheduled": null
+ },
+ {
+  "skill": "inbox-digest",
+  "chars": 9472,
+  "verdict": "rewrite",
+  "why": "Remove quiet-hours text; keep as the manual twin.",
+  "local_uses": 8,
+  "last_local_use": "2026-09-07",
+  "scheduled": null
+ },
+ {
+  "skill": "inbox-usps",
+  "chars": 1200,
+  "verdict": "keep",
+  "why": "In use or cheap to keep on demand.",
+  "local_uses": 0,
+  "last_local_use": null,
+  "scheduled": "live"
+ },
+ {
+  "skill": "conversation-coach",
+  "chars": 18817,
+  "verdict": "keep",
+  "why": "In use or cheap to keep on demand.",
+  "local_uses": 0,
+  "last_local_use": null,
+  "scheduled": null
+ },
+ {
+  "skill": "iphone-widget-builder",
+  "chars": 44059,
+  "verdict": "platform",
+  "why": "Built-in skill, not yours to change.",
+  "local_uses": 0,
+  "last_local_use": null,
+  "scheduled": null
+ },
+ {
+  "skill": "network-daily-scan",
+  "chars": 19013,
+  "verdict": "rewrite",
+  "why": "19k characters with override blocks; the scheduled copy carries 11 stacked patches.",
+  "local_uses": 0,
+  "last_local_use": null,
+  "scheduled": "live"
+ },
+ {
+  "skill": "network-loop-prep",
+  "chars": 7185,
+  "verdict": "keep",
+  "why": "In use or cheap to keep on demand.",
+  "local_uses": 0,
+  "last_local_use": null,
+  "scheduled": null
+ },
+ {
+  "skill": "network-reminders-triage",
+  "chars": 3167,
+  "verdict": "keep",
+  "why": "In use or cheap to keep on demand.",
+  "local_uses": 6,
+  "last_local_use": "2026-07-15",
+  "scheduled": null
+ },
+ {
+  "skill": "krisp",
+  "chars": 7858,
+  "verdict": "keep",
+  "why": "In use or cheap to keep on demand.",
+  "local_uses": 0,
+  "last_local_use": null,
+  "scheduled": null
+ },
+ {
+  "skill": "krisp-find",
+  "chars": 1819,
+  "verdict": "merge",
+  "why": "Fold into krisp as a mode.",
+  "local_uses": 0,
+  "last_local_use": null,
+  "scheduled": null
+ },
+ {
+  "skill": "krisp-live",
+  "chars": 1867,
+  "verdict": "merge",
+  "why": "Fold into krisp as a mode.",
+  "local_uses": 0,
+  "last_local_use": null,
+  "scheduled": null
+ },
+ {
+  "skill": "linkedin-profile-optimizer",
+  "chars": 21934,
+  "verdict": "keep",
+  "why": "In use or cheap to keep on demand.",
+  "local_uses": 2,
+  "last_local_use": "2026-06-17",
+  "scheduled": null
+ },
+ {
+  "skill": "measure-model-pin-savings",
+  "chars": 1116,
+  "verdict": "retire",
+  "why": "One-time measurement, finished.",
+  "local_uses": 0,
+  "last_local_use": null,
+  "scheduled": null
+ },
+ {
+  "skill": "meta-skill-maker",
+  "chars": 31239,
+  "verdict": "retire",
+  "why": "Duplicates the built-in skill-creator; last used in July.",
+  "local_uses": 4,
+  "last_local_use": "2026-07-03",
+  "scheduled": null
+ },
+ {
+  "skill": "moat-check",
+  "chars": 19908,
+  "verdict": "keep",
+  "why": "In use or cheap to keep on demand.",
+  "local_uses": 0,
+  "last_local_use": null,
+  "scheduled": null
+ },
+ {
+  "skill": "morning",
+  "chars": 17948,
+  "verdict": "platform",
+  "why": "Built-in skill, not yours to change.",
+  "local_uses": 0,
+  "last_local_use": null,
+  "scheduled": null
+ },
+ {
+  "skill": "mtg-briefer",
+  "chars": 2744,
+  "verdict": "keep",
+  "why": "In use or cheap to keep on demand.",
+  "local_uses": 2,
+  "last_local_use": "2026-09-29",
+  "scheduled": "live"
+ },
+ {
+  "skill": "mtg-reconciliation",
+  "chars": 34168,
+  "verdict": "rewrite",
+  "why": "34k characters with override blocks that cancel earlier text.",
+  "local_uses": 44,
+  "last_local_use": "2026-10-01",
+  "scheduled": "live"
+ },
+ {
+  "skill": "pdf",
+  "chars": 8021,
+  "verdict": "platform",
+  "why": "Built-in skill, not yours to change.",
+  "local_uses": 2,
+  "last_local_use": "2026-07-10",
+  "scheduled": null
+ },
+ {
+  "skill": "pf-export",
+  "chars": 3850,
+  "verdict": "keep",
+  "why": "In use or cheap to keep on demand.",
+  "local_uses": 0,
+  "last_local_use": null,
+  "scheduled": "live"
+ },
+ {
+  "skill": "pptx",
+  "chars": 29000,
+  "verdict": "platform",
+  "why": "Built-in skill, not yours to change.",
+  "local_uses": 0,
+  "last_local_use": null,
+  "scheduled": null
+ },
+ {
+  "skill": "shadow-network-finder",
+  "chars": 27425,
+  "verdict": "keep",
+  "why": "In use or cheap to keep on demand.",
+  "local_uses": 0,
+  "last_local_use": null,
+  "scheduled": null
+ },
+ {
+  "skill": "profile-tailor",
+  "chars": 22266,
+  "verdict": "keep",
+  "why": "In use or cheap to keep on demand.",
+  "local_uses": 8,
+  "last_local_use": "2026-10-23",
+  "scheduled": null
+ },
+ {
+  "skill": "review-goal-weekly",
+  "chars": 9429,
+  "verdict": "rewrite",
+  "why": "Same: remove voided channel text.",
+  "local_uses": 0,
+  "last_local_use": null,
+  "scheduled": "live"
+ },
+ {
+  "skill": "review-weekly-self-improvement",
+  "chars": 1202,
+  "verdict": "keep",
+  "why": "In use or cheap to keep on demand.",
+  "local_uses": 2,
+  "last_local_use": "2026-07-27",
+  "scheduled": "12-29"
+ },
+ {
+  "skill": "relationship-coach",
+  "chars": 8358,
+  "verdict": "rewrite",
+  "why": "Remove the voided WhatsApp send text; otherwise current and in use.",
+  "local_uses": 50,
+  "last_local_use": "2026-12-26",
+  "scheduled": null
+ },
+ {
+  "skill": "relationship-pulse",
+  "chars": 7093,
+  "verdict": "rewrite",
+  "why": "Same: remove voided channel text.",
+  "local_uses": 40,
+  "last_local_use": "2026-10-01",
+  "scheduled": "12-30"
+ },
+ {
+  "skill": "shortcut-keeper",
+  "chars": 2192,
+  "verdict": "keep",
+  "why": "In use or cheap to keep on demand.",
+  "local_uses": 0,
+  "last_local_use": null,
+  "scheduled": "12-29"
+ },
+ {
+  "skill": "skill-creator",
+  "chars": 38146,
+  "verdict": "platform",
+  "why": "Built-in skill, not yours to change.",
+  "local_uses": 0,
+  "last_local_use": null,
+  "scheduled": null
+ },
+ {
+  "skill": "slack-network-sweep",
+  "chars": 22095,
+  "verdict": "rewrite",
+  "why": "Still writes Apple Reminders; move to TickTick or retire if unused for another month.",
+  "local_uses": 0,
+  "last_local_use": null,
+  "scheduled": null
+ },
+ {
+  "skill": "social-greetings",
+  "chars": 7201,
+  "verdict": "keep",
+  "why": "In use or cheap to keep on demand.",
+  "local_uses": 0,
+  "last_local_use": null,
+  "scheduled": null
+ },
+ {
+  "skill": "subscription-sitrep",
+  "chars": 7642,
+  "verdict": "keep",
+  "why": "In use or cheap to keep on demand.",
+  "local_uses": 0,
+  "last_local_use": null,
+  "scheduled": null
+ },
+ {
+  "skill": "sys-catchup-controller",
+  "chars": 9954,
+  "verdict": "rewrite",
+  "why": "Strip the iMessage, Apple Reminders and WhatsApp send text the override block already voids.",
+  "local_uses": 30,
+  "last_local_use": "2026-09-17",
+  "scheduled": "12-30"
+ },
+ {
+  "skill": "sys-fleet-health",
+  "chars": 1112,
+  "verdict": "retire",
+  "why": "Replaced by the nightly liveness run and the weekly fleet review; last used in August.",
+  "local_uses": 24,
+  "last_local_use": "2026-08-05",
+  "scheduled": null
+ },
+ {
+  "skill": "sys-whatsapp-bridge-health",
+  "chars": 1051,
+  "verdict": "keep",
+  "why": "In use or cheap to keep on demand.",
+  "local_uses": 0,
+  "last_local_use": null,
+  "scheduled": null
+ },
+ {
+  "skill": "transcript-cleanup",
+  "chars": 14380,
+  "verdict": "keep",
+  "why": "In use or cheap to keep on demand.",
+  "local_uses": 0,
+  "last_local_use": null,
+  "scheduled": null
+ },
+ {
+  "skill": "video-making",
+  "chars": 1652,
+  "verdict": "platform",
+  "why": "Built-in skill, not yours to change.",
+  "local_uses": 0,
+  "last_local_use": null,
+  "scheduled": null
+ },
+ {
+  "skill": "weekly-agenda",
+  "chars": 11719,
+  "verdict": "keep",
+  "why": "In use or cheap to keep on demand.",
+  "local_uses": 0,
+  "last_local_use": null,
+  "scheduled": "live"
+ },
+ {
+  "skill": "weekly-networking-update",
+  "chars": 12625,
+  "verdict": "merge",
+  "why": "Two scheduled tasks already write the Friday update; keep one writer and fold this in.",
+  "local_uses": 0,
+  "last_local_use": null,
+  "scheduled": null
+ },
+ {
+  "skill": "write-voice-drift",
+  "chars": 2330,
+  "verdict": "keep",
+  "why": "In use or cheap to keep on demand.",
+  "local_uses": 0,
+  "last_local_use": null,
+  "scheduled": "12-28"
+ },
+ {
+  "skill": "xlsx",
+  "chars": 10582,
+  "verdict": "platform",
+  "why": "Built-in skill, not yours to change.",
+  "local_uses": 0,
+  "last_local_use": null,
+  "scheduled": null
+ }
+]

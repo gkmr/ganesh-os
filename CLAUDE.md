@@ -1,10 +1,12 @@
 # CLAUDE.md
 
-BLUF: this repo is a personal AI operating system - 30+ scheduled Claude agents that run a daily life across work, health, people, and growth, coordinated by one rule: every field has exactly one owning agent. This file is the always-on context for working in the repo. It stays lean on purpose; the heavy reference lives in `docs/` and `skills/` and loads only when needed.
+BLUF: this repo is a personal AI operating system - about 100 scheduled Claude agents that run a daily life across work, health, people, and growth, coordinated by one rule: every field has exactly one owning agent. This file is the always-on context for working in the repo. It stays lean on purpose; the heavy reference lives in `docs/` and `skills/` and loads only when needed.
+
+Read `AGENTS.md` first. It is the contract every agent shares, whatever tool it runs in, and it wins where this file differs.
 
 ## What this is
 - A design portfolio and reference architecture, not the live system. Architecture and patterns only, no personal data.
-- The live system runs outside this repo against personal connectors (Apple Reminders, Calendar, Gmail, Slack, WhatsApp). It is never copied here.
+- The live system runs outside this repo against personal connectors (a task store, calendars, mail, chat and meeting notes). It is never copied here.
 
 ## The one law (non-negotiable)
 - Single-writer field fences: every mutable field has exactly one owning agent, and an agent may not write a field it does not own. Enforced by a behavioral eval over the change log (`evals/lane_fence.py`), in CI and as a hook.
@@ -23,6 +25,7 @@ BLUF: this repo is a personal AI operating system - 30+ scheduled Claude agents 
 - `skills/` - example agents in `SKILL.md` form.
 - `hooks/` - example lifecycle hooks (the determinism layer).
 - `evals/` - the real behavioral checks, tests, and sample change-log data. Run `python3 -m pytest evals/`.
+- `harness/` - the skill and MCP manifests from the last harness audit.
 - `docs/` - architecture, governance, harness, ADRs, case studies, and `docs/claude-code-map.md`.
 - `index.html`, `demo.html`, `design-system/` - the portfolio site and its design system.
 
